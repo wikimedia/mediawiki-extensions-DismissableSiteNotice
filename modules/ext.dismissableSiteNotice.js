@@ -14,14 +14,13 @@
 	}
 
 	// Otherwise, show the notice ...
-	mw.util.addCSS( '.client-js .mw-dismissable-notice { display: block; }' );
+	document.documentElement.classList.add( 'mw-dismissable-display' );
 
 	// ... and enable the dismiss button.
 	$( () => {
 		// eslint-disable-next-line no-jquery/no-global-selector
 		$( '.mw-dismissable-notice-close' )
 			.css( 'visibility', 'visible' )
-			.find( 'a' )
 			.on( 'click keypress', function ( e ) {
 				if (
 					e.type === 'click' ||

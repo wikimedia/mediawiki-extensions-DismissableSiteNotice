@@ -1,7 +1,12 @@
 @import 'mediawiki.skin.variables.less';
+@import 'mediawiki.mixins.less';
 
 .client-js .mw-dismissable-notice {
 	display: none;
+}
+
+.client-js.mw-dismissable-display .mw-dismissable-notice {
+	display: block;
 }
 
 .mw-dismissable-notice-close {
@@ -12,18 +17,64 @@
 	}
 }
 
-/* @noflip */ .sitedir-ltr .mw-dismissable-notice-close {
+/* @noflip */
+[ dir='ltr' ] .mw-dismissable-notice-close {
 	float: right;
 }
 
-/* @noflip */ .sitedir-rtl .mw-dismissable-notice-close {
+/* @noflip */
+[ dir='rtl' ] .mw-dismissable-notice-close {
 	float: left;
 }
 
-/* @noflip */ .sitedir-ltr .mw-dismissable-notice-body {
-	margin: 0.5em 20% 0.5em 5em;
+/* @noflip */
+[ dir='ltr' ] .mw-dismissable-notice-body {
+	margin: 0.5em 20% 0 5em;
 }
 
-/* @noflip */ .sitedir-rtl .mw-dismissable-notice-body {
-	margin: 0.5em 5em 0.5em 20%;
+/* @noflip */
+[ dir='rtl' ] .mw-dismissable-notice-body {
+	margin: 0.5em 5em 0 20%;
+}
+
+.mw-dismissable-notice-body p {
+	margin: 0;
+}
+
+@media screen and ( max-width: @max-width-breakpoint-mobile ) {
+	.client-js.mw-dismissable-display .mw-dismissable-notice {
+		background: @background-color-base;
+		border: @border-base;
+		position: relative;
+		display: flex;
+		margin: 0 2px;
+
+		// Disable any borders present in the inline styles.
+		* {
+			// stylelint-disable-next-line declaration-no-important
+			border: 0 !important;
+		}
+	}
+
+	.mw-dismissable-notice-close {
+		// stylelint-disable-next-line declaration-no-important
+		float: none !important;
+		margin-top: 10px;
+		order: 2;
+		margin-right: 10px;
+		visibility: hidden;
+		.cdx-mixin-css-icon( @cdx-icon-close );
+		cursor: pointer;
+
+		a {
+			.mixin-screen-reader-text();
+		}
+	}
+
+	/* @noflip */
+	[ dir='ltr' ] .mw-dismissable-notice-body,
+	[ dir='rtl' ] .mw-dismissable-notice-body {
+		margin: 0.5em;
+		flex-grow: 1;
+	}
 }
