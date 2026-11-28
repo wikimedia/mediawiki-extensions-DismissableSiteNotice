@@ -23,7 +23,7 @@ class Hooks implements SiteNoticeAfterHook {
 			}
 		}
 
-		if ( trim( Sanitizer::removeHTMLcomments( $notice ) ) === '' ) {
+		if ( trim( Sanitizer::removeHTMLcomments( strip_tags( $notice ) ) ) === '' ) {
 			return;
 		}
 
